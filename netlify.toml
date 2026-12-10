@@ -3,6 +3,6 @@
 # (Los links de _redirects, como /opinion, se resuelven antes que esto.)
 [[redirects]]
   from = "https://lautaromecanica.netlify.app/*"
-  to = "https://lautaro-mecanica-web.lautarocatriellopez.workers.dev/:splat"
+  to = "https://lautaromecanica.com.ar/:splat"
   status = 301
   force = true

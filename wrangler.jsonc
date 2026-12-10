@@ -5,5 +5,10 @@
   "assets": {
     "directory": "./",
     "not_found_handling": "none"
-  }
+  },
+  // Dominio propio (con y sin www)
+  "routes": [
+    { "pattern": "lautaromecanica.com.ar", "custom_domain": true },
+    { "pattern": "www.lautaromecanica.com.ar", "custom_domain": true }
+  ]
 }
