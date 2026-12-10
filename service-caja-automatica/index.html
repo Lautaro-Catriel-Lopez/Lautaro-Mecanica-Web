@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0e1218">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cada cuántos km se hace el service de la caja automática?","acceptedAnswer":{"@type":"Answer","text":"Como referencia general: las cajas automáticas convencionales y de doble embrague cada 60.000 km con uso normal y cada 40.000 km con uso pesado; las CVT cada 40.000 km con uso normal y cada 30.000 km con uso pesado. Siempre conviene revisar lo que indica el fabricante."}},
-{"@type":"Question","name":"¿Qué diferencia hay entre el service parcial y el service completo de la caja?","acceptedAnswer":{"@type":"Answer","text":"En el service completo se cambia todo el aceite de la caja; es lo ideal cuando la caja está al día o pasada por pocos km. En el service parcial se cambia solo una parte del aceite, de a poco; se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que la caja falle. En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede)."}},
+{"@type":"Question","name":"¿Qué diferencia hay entre el service parcial y el service completo de la caja?","acceptedAnswer":{"@type":"Answer","text":"En el service completo se cambia todo el aceite de la caja; es lo ideal cuando la caja está al día o pasada por pocos km. En el service parcial se cambia solo una parte del aceite, de a poco; se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que la caja falle. En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas no se puede)."}},
 {"@type":"Question","name":"¿Si el fabricante dice que el aceite de la caja es de por vida, hay que cambiarlo igual?","acceptedAnswer":{"@type":"Answer","text":"Sí. El aceite se degrada con el calor y el uso, sobre todo en ciudad, con carga o en verano. Cambiarlo a tiempo es mucho más barato que reparar la caja."}}
 ]}</script>
 <style>
@@ -38,7 +38,8 @@ a{color:var(--lb)}
 h1{font:italic 800 clamp(30px,7vw,46px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:34px 0 10px}
 .lead{color:var(--mut);margin:0 0 22px;font-size:17px}
 .card{background:#eef1f5;color:#14181f;border-radius:14px;padding:18px}
-.q{margin:0 0 18px}
+.q{margin:0 -10px 6px;padding:12px 10px;border-radius:10px;background:#f7f9fb}
+.card>.q:nth-of-type(even){background:#e2e8f0}
 .q:last-of-type{margin-bottom:6px}
 .q>b{display:block;font-size:17px;margin:0 0 8px}
 .q>b small{font-weight:400;color:#5a6370;font-size:14px}
@@ -53,7 +54,8 @@ input{width:100%;font:500 18px Barlow,sans-serif;padding:12px 14px;border-radius
 .err{color:#c62828;font-weight:600;margin:10px 0 0}.err:empty{display:none}
 #res{margin-top:6px;padding-top:20px;border-top:1px solid #d5dbe3}
 .gauge{background:radial-gradient(ellipse at 50% 85%,#1d2633 0%,#0e1218 70%);border:3px solid #2a3442;box-shadow:inset 0 2px 14px rgba(0,0,0,.6);border-radius:18px;padding:22px 26px 16px;margin:0 0 18px;text-align:center}.gauge svg{max-width:260px;margin:0 auto}.gauge svg{display:block;width:100%;overflow:visible}#segs path{fill:none;stroke-width:16;stroke-linecap:butt;opacity:.22;transition:opacity .4s}#segs path.on{opacity:1;filter:drop-shadow(0 0 6px currentColor)}#nd{transform-origin:100px 100px;transition:transform 1s cubic-bezier(.3,1.35,.5,1)}.gl{margin-top:8px}.gl span{display:block;color:var(--mut);font:600 13px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase}.gl b{display:block;color:#fff;font:italic 800 34px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}#res hr{border:0;border-top:1px solid var(--line);margin:18px 0}#msg{margin:0 0 14px;font-size:17px;color:#14181f}
-.rec{border-left:4px solid var(--ac);background:#fff;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.rec{border:2px solid var(--ac);background:#e3efff;border-radius:12px;padding:12px 14px 14px;margin:0 0 16px}
+.rec .tag{display:inline-block;background:var(--ac);color:#fff;font:700 13px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:0 0 8px}
 .rec b{display:block;color:#14181f;font-size:18px}
 .rec span{color:#4a5360;font-size:15px;display:block;margin-top:4px}.rec .qs{display:inline;font-size:15px;color:#14181f}.rec i{display:block;font-style:normal;margin-top:6px;color:#5a6370;font-size:14px}
 .wa{display:block;text-align:center;background:#25d366;color:#0b2414;text-decoration:none;font-weight:700;font-size:18px;padding:15px;border-radius:10px}
@@ -71,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);fon
 <body>
 <header class="hdr"><div class="wrap">
   <a href="../"><img src="../assets/logo.png" alt="Lautaro Mecánica"></a>
-  <nav><a href="../">Inicio</a><a class="p" id="wah" target="_blank" rel="noopener" href="https://wa.me/5492214888214?text=Hola%2C%20quiero%20hacerles%20una%20consulta%3A">WhatsApp</a></nav>
+  <nav><a href="../">Inicio</a><a class="p" id="wah" target="_blank" rel="noopener" href="https://wa.me/5492214888214?text=Hola%2C%20%C2%BFc%C3%B3mo%20est%C3%A1s%3F%20Quisiera%20hacerte%20una%20consulta%3A">WhatsApp</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -84,13 +86,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);fon
 
   <div class="q"><b>Tipo de caja</b>
     <div class="chips" data-k="caja">
+      <button class="chip" data-v="man">Manual</button>
       <button class="chip" data-v="conv">Automática común</button>
       <button class="chip" data-v="cvt">CVT</button>
       <button class="chip" data-v="dsg">Doble embrague (DSG)</button>
       <button class="chip" data-v="ns">No sé</button>
     </div></div>
 
-  <div class="q"><b>¿Le hiciste service de caja alguna vez?</b>
+  <div class="q"><b id="hq">¿Le hiciste service de caja alguna vez?</b>
     <div class="chips" data-k="hecho">
       <button class="chip" data-v="si">Sí</button>
       <button class="chip" data-v="no">Nunca / No sé</button>
@@ -99,7 +102,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);fon
   <div class="q hide" id="qkm"><b id="kmt">Km</b>
     <input id="km" inputmode="numeric" placeholder="Ej: 80.000" autocomplete="off"></div>
 
-  <div class="q"><b>¿Cómo lo usás? <small>(pesado: carga, remolque, app o remís)</small></b>
+  <div class="q"><b>¿Cómo lo usás? <small>(pesado: carga, remolque, app, remís, tránsito trabado o auto potenciado)</small></b>
     <div class="chips" data-k="uso">
       <button class="chip" data-v="normal">Ciudad y ruta</button>
       <button class="chip" data-v="pesado">Uso pesado</button>
@@ -129,9 +132,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);fon
     <div class="gl"><span>Riesgo</span><b id="lvl"></b></div>
   </div>
   <p id="msg"></p>
-  <div class="rec"><b id="rect"></b><span id="recd"></span></div>
+  <div class="rec"><span class="tag">💡 Consejo</span><b id="rect"></b><span id="recd"></span></div>
   <a class="wa" id="wa" target="_blank" rel="noopener" href="#">Pedir turno por WhatsApp</a>
-  <p class="nota">Es una estimación general según los km y el uso. No reemplaza la revisión del vehículo. El diagnóstico de cajas automáticas en el taller es sin cargo.</p>
+  <p class="nota" id="nota">Es una estimación general según los km y el uso. No reemplaza la revisión del vehículo. El diagnóstico de cajas automáticas en el taller es sin cargo.</p>
 </section>
 </div>
 
@@ -145,13 +148,35 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);fon
     <tr><td>Doble embrague (DSG, Powershift)</td><td>60.000 km</td><td>40.000 km</td></tr>
   </table>
   <p>Uso pesado es llevar carga o remolque, trabajar de app o remís, o andar mucho en tránsito lento. Siempre conviene revisar lo que indica el fabricante de tu vehículo.</p>
+  <p>Estos km son para aceite sintético, que es el que llevan casi todas las cajas modernas (las CVT y DSG solo usan sintético). Si la caja lleva aceite mineral, el service se adelanta bastante. Y si el auto se usa poco, igual conviene hacerlo por tiempo: entre 3 y 5 años como máximo, aunque no llegue a los km.</p>
+
+  <h2>¿Mi uso es pesado?</h2>
+  <p>El aceite se gasta mucho más rápido si tu auto:</p>
+  <ul>
+    <li>Anda mucho en tránsito trabado, frenando y arrancando.</li>
+    <li>Lleva carga, remolque o trailer seguido.</li>
+    <li>Trabaja de app o remís.</li>
+    <li>Está reprogramado o potenciado.</li>
+    <li>Anda por sierras, barro, arena o caminos de tierra.</li>
+    <li>Pasa mucho calor (verano fuerte) o mucho frío.</li>
+  </ul>
+
+  <h2>¿Para qué sirve el aceite de la caja?</h2>
+  <p>No solo lubrica. También enfría la caja, hace que los embragues de adentro agarren justo para que los cambios sean suaves, evita que se formen barros que tapan las válvulas y cuida los retenes para que no pierda. Con los km el aceite se gasta y deja de hacer todo eso: por eso aparecen golpes, tirones, patinadas o la caja levanta temperatura.</p>
+
+  <h2>Siempre el aceite correcto</h2>
+  <p>Cada caja lleva un aceite específico que pide el fabricante. Poner uno "parecido" puede hacer que patine, dé cambios bruscos, recaliente o se rompa. En el taller usamos siempre el que corresponde a tu caja.</p>
+
+  <h2>¿Qué es la diálisis de caja?</h2>
+  <p>En muchas cajas automáticas una buena parte del aceite (más o menos un tercio) queda dentro del convertidor de par, y con solo sacar el tapón no sale. La diálisis aprovecha que el aceite circula con el motor en marcha para cambiarlo casi todo, el de la caja y el del convertidor. Se hace en cajas convencionales y en la mayoría de las CVT. Las de doble embrague (DSG) no tienen convertidor, así que ahí el aceite se cambia por el tapón.</p>
 
   <h2>Service completo o parcial</h2>
   <ul>
     <li><b>Service completo:</b> Se cambia todo el aceite de la caja. Es lo ideal cuando la caja está al día o pasada por pocos km.</li>
     <li><b>Service parcial:</b> Se cambia solo una parte del aceite, de a poco y en más de una visita. Se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que falle.</li>
   </ul>
-  <p>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede).</p>
+  <p>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas no se puede).</p>
+  <p><b>¿Por qué no se cambia todo de golpe en una caja con muchos km sin service?</b> Porque adentro se juntó barro y suciedad. El aceite nuevo los despega de golpe y pueden tapar conductos y válvulas. Por eso se hace de a poco: se cambia una parte, se anda un tiempo para que se mezcle, y se repite. Al final se limpia el cárter, se cambia el filtro y recién ahí se hace el cambio completo.</p>
 
   <h2>¿El aceite de la caja es "de por vida"?</h2>
   <p>Muchos fabricantes lo dicen, pero el aceite se degrada con el calor y el uso, sobre todo en ciudad, con carga o en verano. Cambiarlo a tiempo sale mucho menos que reparar la caja.</p>
@@ -165,8 +190,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);fon
 
 <script>
 // Km del service según tipo de caja: [uso normal, uso pesado]
-const KM = { conv:[60000,40000], cvt:[40000,30000], dsg:[60000,40000], ns:[40000,30000] };
-const NOMBRE = { conv:'Automática común', cvt:'CVT', dsg:'Doble embrague', ns:'No sé' };
+const KM = { conv:[60000,40000], cvt:[40000,30000], dsg:[60000,40000], ns:[40000,30000], man:[80000,60000] };
+const NOMBRE = { conv:'Automática común', cvt:'CVT', dsg:'Doble embrague', ns:'No sé', man:'Manual' };
+// Síntomas según el tipo de caja
+const SINT_AUTO = ['Patina o se va de vueltas', 'Golpes al cambiar', 'Tarda en entrar la marcha', 'Luz de falla en el tablero', 'Pierde aceite', 'Hace ruidos'];
+const SINT_MAN = ['Las marchas entran duras', 'Se sale una marcha', 'Ruido al pasar los cambios', 'Patina el embrague', 'Pierde aceite', 'Hace ruidos'];
+const NOTA_AUTO = 'Es una estimación general según los km y el uso. No reemplaza la revisión del vehículo. El diagnóstico de cajas automáticas en el taller es sin cargo.';
+const NOTA_MAN = 'Es una estimación general según los km y el uso. No reemplaza la revisión del vehículo. Fijate también lo que indica el manual de tu auto.';
 const sel = {};
 // Arco del medidor: 4 tramos (bajo, medio, alto, muy alto)
 (() => {
@@ -178,14 +208,27 @@ const sel = {};
 })();
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('es-AR');
+let esMan = false;
+function modoManual(m) {
+  if (m === esMan) return; esMan = m;
+  $('sym').innerHTML = (m ? SINT_MAN : SINT_AUTO).map(s => `<button class="chip">${s}</button>`).join('');
+  $('hq').textContent = m ? '¿Le cambiaste el aceite a la caja alguna vez?' : '¿Le hiciste service de caja alguna vez?';
+  $('nota').textContent = m ? NOTA_MAN : NOTA_AUTO;
+  if (sel.hecho) $('kmt').innerHTML = kmTexto();
+  $('res').classList.add('hide');
+}
+const kmTexto = () => sel.hecho === 'si'
+  ? `¿Cuántos km hiciste <u>DESDE</u> el último ${esMan ? 'cambio de aceite de caja' : 'service de caja'}? <small>(no los km totales del auto)</small>`
+  : '¿Cuántos km tiene el auto en total? <small>(lo que marca el tablero)</small>';
 
 document.querySelectorAll('.chips[data-k]').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   g.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
   sel[g.dataset.k] = b.dataset.v;
+  if (g.dataset.k === 'caja') modoManual(b.dataset.v === 'man');
   if (g.dataset.k === 'hecho') {
     $('qkm').classList.remove('hide');
-    $('kmt').textContent = b.dataset.v === 'si' ? 'Km desde el último service de caja' : 'Km totales del vehículo';
+    $('kmt').innerHTML = kmTexto();
   }
 }));
 $('sym').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) b.classList.toggle('on'); });
@@ -205,9 +248,23 @@ $('go').addEventListener('click', () => {
 
   const NIV = ['Riesgo bajo', 'Riesgo medio', 'Riesgo alto', 'Riesgo muy alto'];
   const COL = ['#3ecf6e', '#f2c230', '#f08a24', '#ef4136'];
-  const quien = sel.hecho === 'si' ? `Tu caja lleva ${fmt(km)} km desde el último service` : `Tu caja tiene ${fmt(km)} km sin service`;
+  const quien = sel.hecho === 'si' ? `Tu caja lleva ${fmt(km)} km desde el último ${esMan ? 'cambio de aceite' : 'service'}` : `Tu caja tiene ${fmt(km)} km sin ${esMan ? 'cambio de aceite' : 'service'}`;
   let msg, rt, rd;
-  if (sint.length) {
+  const CAMBIO_MAN = '<b class="qs">¿Qué significa?</b> Se vacía la caja y se carga aceite nuevo, del tipo que pide el fabricante. En las cajas manuales se cambia todo de una vez, sin riesgo, y no llevan filtro.';
+  if (esMan && sint.length) {
+    msg = `Notás síntomas (${sint.join(', ').toLowerCase()}). Conviene revisarla pronto: puede ser el aceite, el embrague o algo de la caja.`;
+    rt = 'Recomendamos: revisión en el taller';
+    rd = 'Revisamos la caja y el embrague, y te decimos qué necesita antes de hacer cualquier trabajo.';
+  } else if (esMan && n === 0) {
+    msg = `${quien}. Con ese uso, el cambio de aceite le toca cerca de los ${fmt(int)} km: te faltan unos ${fmt(int - km)} km.`;
+    rt = 'Todavía no le toca';
+    rd = `Cuando se acerque a los ${fmt(int)} km, conviene cambiarle el aceite. Si notás algo raro antes, consultanos.`;
+  } else if (esMan) {
+    msg = n === 1 ? `${quien}. Está cerca o pasó un poco los ${fmt(int)} km recomendados: es buen momento para cambiarlo.`
+                  : `${quien}. Ya pasó por bastante los ${fmt(int)} km recomendados. El aceite viejo desgasta los engranajes y los sincronizados.`;
+    rt = 'Recomendamos: cambio de aceite de caja';
+    rd = CAMBIO_MAN;
+  } else if (sint.length) {
     msg = `Notás síntomas (${sint.join(', ').toLowerCase()}). Conviene revisarla cuanto antes, para evitar un daño mayor.`;
     rt = 'Recomendamos: diagnóstico sin cargo';
     rd = 'Primero vemos qué tiene la caja con scanner y prueba, y después te decimos qué service o reparación necesita.';
@@ -219,26 +276,26 @@ $('go').addEventListener('click', () => {
     msg = r < 1 ? `${quien}. Se está acercando a los ${fmt(int)} km recomendados para el service.`
                 : `${quien}. Pasó un poco los ${fmt(int)} km recomendados: es buen momento para hacerlo.`;
     rt = 'Recomendamos: service completo';
-    rd = '<b class="qs">¿Qué significa?</b> Se cambia todo el aceite de la caja. Es lo ideal cuando la caja está al día o pasada por pocos km. <i>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede).</i>';
+    rd = '<b class="qs">¿Qué significa?</b> Se cambia todo el aceite de la caja. Es lo ideal cuando la caja está al día o pasada por pocos km. <i>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas no se puede).</i>';
   } else {
     msg = `${quien}. Ya pasó por bastante los ${fmt(int)} km recomendados. Cuanto más tiempo pasa, más se desgasta la caja.`;
     rt = 'Recomendamos: service parcial';
-    rd = '<b class="qs">¿Qué significa?</b> Se cambia solo una parte del aceite, de a poco y en más de una visita. Se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que falle. <i>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede).</i>';
+    rd = '<b class="qs">¿Qué significa?</b> Se cambia solo una parte del aceite, de a poco y en más de una visita. Se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que falle. <i>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas no se puede).</i>';
   }
 
   $('lvl').textContent = NIV[n].replace('Riesgo ', '');
   document.querySelectorAll('#segs path').forEach((p, i) => p.classList.toggle('on', i === n));
-  $('msg').textContent = msg; $('rect').textContent = rt; $('recd').innerHTML = rd;
+  $('msg').textContent = msg; { const t2 = rt.replace('Recomendamos: ', ''); $('rect').textContent = t2[0].toUpperCase() + t2.slice(1); } $('recd').innerHTML = rd;
   $('res').classList.remove('hide');
   const nd = $('nd'); nd.style.transform = 'rotate(-90deg)';
   const deg = -90 + (n * 45 + Math.min(Math.max(pos / 100 * 180 - n * 45, 6), 39));
   requestAnimationFrame(() => requestAnimationFrame(() => { nd.style.transform = `rotate(${deg}deg)`; }));
 
   const veh = $('veh').value.trim();
-  const txt = 'Hola, usé la calculadora de service de caja de la web.\n' +
+  const txt = 'Hola, ¿cómo estás? Usé la calculadora de service de caja de la web.\n' +
     (veh ? `Vehículo: ${veh}\n` : '') +
     `Caja: ${NOMBRE[sel.caja]}\n` +
-    `${sel.hecho === 'si' ? 'Km desde el último service' : 'Km sin service'}: ${fmt(km)}\n` +
+    `${sel.hecho === 'si' ? (esMan ? 'Km desde el último cambio de aceite' : 'Km desde el último service') : (esMan ? 'Km sin cambio de aceite' : 'Km sin service')}: ${fmt(km)}\n` +
     `Uso: ${sel.uso === 'pesado' ? 'pesado' : 'ciudad y ruta'}\n` +
     (sint.length ? `Síntomas: ${sint.join(', ')}\n` : '') +
     `Resultado: ${NIV[n].toLowerCase()} – ${rt.replace('Recomendamos: ', '')}\n` +
