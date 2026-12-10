@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cuándo le toca el service a tu caja automática? Calculá el riesgo | Lautaro Mecánica, Gonnet</title>
+<meta name="description" content="Calculá en 30 segundos si a tu caja automática (convencional, CVT o doble embrague) le toca el service según los km y el uso. Te decimos el riesgo y si conviene service parcial o completo. Taller en Gonnet, La Plata.">
+<link rel="canonical" href="https://lautaromecanica.netlify.app/service-caja-automatica/">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuándo le toca el service a tu caja automática?">
+<meta property="og:description" content="Poné tu auto o camioneta y los km, y te decimos qué riesgo tiene tu caja. Lautaro Mecánica, Gonnet, La Plata.">
+<meta property="og:image" content="https://lautaromecanica.netlify.app/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lautaromecanica.netlify.app/service-caja-automatica/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1218">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cada cuántos km se hace el service de la caja automática?","acceptedAnswer":{"@type":"Answer","text":"Como referencia general: las cajas automáticas convencionales y de doble embrague cada 60.000 km con uso normal y cada 40.000 km con uso pesado; las CVT cada 40.000 km con uso normal y cada 30.000 km con uso pesado. Siempre conviene revisar lo que indica el fabricante."}},
+{"@type":"Question","name":"¿Qué diferencia hay entre el service parcial y el service completo de la caja?","acceptedAnswer":{"@type":"Answer","text":"En el service completo se cambia todo el aceite de la caja; es lo ideal cuando la caja está al día o pasada por pocos km. En el service parcial se cambia solo una parte del aceite, de a poco; se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que la caja falle. En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede)."}},
+{"@type":"Question","name":"¿Si el fabricante dice que el aceite de la caja es de por vida, hay que cambiarlo igual?","acceptedAnswer":{"@type":"Answer","text":"Sí. El aceite se degrada con el calor y el uso, sobre todo en ciudad, con carga o en verano. Cambiarlo a tiempo es mucho más barato que reparar la caja."}}
+]}</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0e1218;--fg:#f2f0eb;--mut:#9aa6b5;--ac:#1c69d4;--lb:#81c4ff;--line:#27303c;--card:#151b24}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Barlow,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--lb)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hdr{border-bottom:1px solid var(--line);padding:12px 0}
+.hdr .wrap{display:flex;align-items:center;gap:12px}
+.hdr img{height:44px;display:block}
+.hdr nav{margin-left:auto;display:flex;gap:8px}
+.hdr nav a{padding:9px 14px;border:1px solid #33404f;border-radius:6px;font-size:14px;font-weight:600;color:var(--fg);text-decoration:none;white-space:nowrap}
+.hdr nav a.p{background:var(--ac);border-color:var(--ac);color:#fff}
+h1{font:italic 800 clamp(30px,7vw,46px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:34px 0 10px}
+.lead{color:var(--mut);margin:0 0 22px;font-size:17px}
+.card{background:#eef1f5;color:#14181f;border-radius:14px;padding:18px}
+.q{margin:0 0 18px}
+.q:last-of-type{margin-bottom:6px}
+.q>b{display:block;font-size:17px;margin:0 0 8px}
+.q>b small{font-weight:400;color:#5a6370;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px Barlow,sans-serif;background:#fff;color:#14181f;border:2px solid var(--ac);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff}
+.multi .chip::before{content:"+ ";color:var(--ac)}
+.multi .chip.on::before{content:"✓ ";color:#fff}
+input{width:100%;font:500 18px Barlow,sans-serif;padding:12px 14px;border-radius:10px;border:2px solid var(--ac);background:#fff;color:#14181f}
+.hide{display:none}
+.go{display:block;width:100%;margin-top:16px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:15px;font:700 18px Barlow,sans-serif;cursor:pointer}
+.err{color:#c62828;font-weight:600;margin:10px 0 0}.err:empty{display:none}
+#res{margin-top:6px;padding-top:20px;border-top:1px solid #d5dbe3}
+.gauge{background:radial-gradient(ellipse at 50% 85%,#1d2633 0%,#0e1218 70%);border:3px solid #2a3442;box-shadow:inset 0 2px 14px rgba(0,0,0,.6);border-radius:18px;padding:22px 26px 16px;margin:0 0 18px;text-align:center}.gauge svg{max-width:260px;margin:0 auto}.gauge svg{display:block;width:100%;overflow:visible}#segs path{fill:none;stroke-width:16;stroke-linecap:butt;opacity:.22;transition:opacity .4s}#segs path.on{opacity:1;filter:drop-shadow(0 0 6px currentColor)}#nd{transform-origin:100px 100px;transition:transform 1s cubic-bezier(.3,1.35,.5,1)}.gl{margin-top:8px}.gl span{display:block;color:var(--mut);font:600 13px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase}.gl b{display:block;color:#fff;font:italic 800 34px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}#res hr{border:0;border-top:1px solid var(--line);margin:18px 0}#msg{margin:0 0 14px;font-size:17px;color:#14181f}
+.rec{border-left:4px solid var(--ac);background:#fff;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.rec b{display:block;color:#14181f;font-size:18px}
+.rec span{color:#4a5360;font-size:15px;display:block;margin-top:4px}.rec .qs{display:inline;font-size:15px;color:#14181f}.rec i{display:block;font-style:normal;margin-top:6px;color:#5a6370;font-size:14px}
+.wa{display:block;text-align:center;background:#25d366;color:#0b2414;text-decoration:none;font-weight:700;font-size:18px;padding:15px;border-radius:10px}
+.nota{color:#5a6370;font-size:13px;margin:12px 0 0}
+.info{margin:40px 0}
+.info h2{font:italic 800 26px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:30px 0 10px}
+.info p,.info li{color:#c9d2dd}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--lb);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);font-size:14px}
+@media(max-width:560px){.hdr img{height:36px}.hdr nav a{padding:8px 10px;font-size:13px}h1{margin-top:24px}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a href="../"><img src="../assets/logo.png" alt="Lautaro Mecánica"></a>
+  <nav><a href="../">Inicio</a><a class="p" id="wah" target="_blank" rel="noopener" href="https://wa.me/5492214888214?text=Hola%2C%20quiero%20hacerles%20una%20consulta%3A">WhatsApp</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1>¿Cuándo le toca el service a tu caja automática?</h1>
+<p class="lead">Completá estos datos y te decimos qué riesgo tiene tu caja y qué service conviene hacerle. Tarda 30 segundos.</p>
+
+<div class="card">
+  <div class="q"><b>Tu auto o camioneta <small>(marca, modelo y año)</small></b>
+    <input id="veh" placeholder="Ej: Toyota Hilux 2018" autocomplete="off"></div>
+
+  <div class="q"><b>Tipo de caja</b>
+    <div class="chips" data-k="caja">
+      <button class="chip" data-v="conv">Automática común</button>
+      <button class="chip" data-v="cvt">CVT</button>
+      <button class="chip" data-v="dsg">Doble embrague (DSG)</button>
+      <button class="chip" data-v="ns">No sé</button>
+    </div></div>
+
+  <div class="q"><b>¿Le hiciste service de caja alguna vez?</b>
+    <div class="chips" data-k="hecho">
+      <button class="chip" data-v="si">Sí</button>
+      <button class="chip" data-v="no">Nunca / No sé</button>
+    </div></div>
+
+  <div class="q hide" id="qkm"><b id="kmt">Km</b>
+    <input id="km" inputmode="numeric" placeholder="Ej: 80.000" autocomplete="off"></div>
+
+  <div class="q"><b>¿Cómo lo usás? <small>(pesado: carga, remolque, app o remís)</small></b>
+    <div class="chips" data-k="uso">
+      <button class="chip" data-v="normal">Ciudad y ruta</button>
+      <button class="chip" data-v="pesado">Uso pesado</button>
+    </div></div>
+
+  <div class="q"><b>¿Notás algo raro? <small>(opcional)</small></b>
+    <div class="chips multi" id="sym">
+      <button class="chip">Patina o se va de vueltas</button>
+      <button class="chip">Golpes al cambiar</button>
+      <button class="chip">Tarda en entrar la marcha</button>
+      <button class="chip">Luz de falla en el tablero</button>
+      <button class="chip">Pierde aceite</button>
+      <button class="chip">Hace ruidos</button>
+    </div></div>
+
+  <button class="go" id="go">Ver el riesgo de mi caja</button>
+  <p class="err" id="err"></p>
+<section id="res" class="hide" aria-live="polite">
+  <div class="gauge">
+    <svg viewBox="0 0 200 118" aria-hidden="true">
+      <g id="segs"></g>
+      <g id="nd" style="transform:rotate(-90deg)">
+        <path d="M97 100 L100 30 L103 100 Z" fill="#fff"/>
+      </g>
+      <circle cx="100" cy="100" r="9" fill="#0e1218" stroke="#fff" stroke-width="3"/>
+    </svg>
+    <div class="gl"><span>Riesgo</span><b id="lvl"></b></div>
+  </div>
+  <p id="msg"></p>
+  <div class="rec"><b id="rect"></b><span id="recd"></span></div>
+  <a class="wa" id="wa" target="_blank" rel="noopener" href="#">Pedir turno por WhatsApp</a>
+  <p class="nota">Es una estimación general según los km y el uso. No reemplaza la revisión del vehículo. El diagnóstico de cajas automáticas en el taller es sin cargo.</p>
+</section>
+</div>
+
+<section class="info">
+  <h2>¿Cada cuántos km se hace el service de la caja?</h2>
+  <p>Como referencia general, según el tipo de caja y cómo se usa el vehículo:</p>
+  <table>
+    <tr><th>Tipo de caja</th><th>Uso normal</th><th>Uso pesado</th></tr>
+    <tr><td>Automática común</td><td>60.000 km</td><td>40.000 km</td></tr>
+    <tr><td>CVT</td><td>40.000 km</td><td>30.000 km</td></tr>
+    <tr><td>Doble embrague (DSG, Powershift)</td><td>60.000 km</td><td>40.000 km</td></tr>
+  </table>
+  <p>Uso pesado es llevar carga o remolque, trabajar de app o remís, o andar mucho en tránsito lento. Siempre conviene revisar lo que indica el fabricante de tu vehículo.</p>
+
+  <h2>Service completo o parcial</h2>
+  <ul>
+    <li><b>Service completo:</b> Se cambia todo el aceite de la caja. Es lo ideal cuando la caja está al día o pasada por pocos km.</li>
+    <li><b>Service parcial:</b> Se cambia solo una parte del aceite, de a poco y en más de una visita. Se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que falle.</li>
+  </ul>
+  <p>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede).</p>
+
+  <h2>¿El aceite de la caja es "de por vida"?</h2>
+  <p>Muchos fabricantes lo dicen, pero el aceite se degrada con el calor y el uso, sobre todo en ciudad, con carga o en verano. Cambiarlo a tiempo sale mucho menos que reparar la caja.</p>
+
+  <h2>Taller en Gonnet, La Plata</h2>
+  <p>En <a href="../">Lautaro Mecánica</a> hacemos service y reparación de cajas automáticas convencionales, CVT y de doble embrague. Calle 495 e/ 5 y 6 N° 1062, Gonnet. Lunes a viernes de 8:30 a 17 h, con turno por WhatsApp.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Lautaro Mecánica · Gonnet, La Plata · <a href="../">Volver a la web</a></div></footer>
+
+<script>
+// Km del service según tipo de caja: [uso normal, uso pesado]
+const KM = { conv:[60000,40000], cvt:[40000,30000], dsg:[60000,40000], ns:[40000,30000] };
+const NOMBRE = { conv:'Automática común', cvt:'CVT', dsg:'Doble embrague', ns:'No sé' };
+const sel = {};
+// Arco del medidor: 4 tramos (bajo, medio, alto, muy alto)
+(() => {
+  const C = ['#3ecf6e', '#f2c230', '#f08a24', '#ef4136'], R = 80, pt = a => [100 + R * Math.cos(a * Math.PI / 180), 100 - R * Math.sin(a * Math.PI / 180)];
+  document.getElementById('segs').innerHTML = C.map((c, i) => {
+    const a1 = 180 - i * 45 - 1.5, a2 = 180 - (i + 1) * 45 + 1.5, [x1, y1] = pt(a1), [x2, y2] = pt(a2);
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" style="color:${c}"/>`;
+  }).join('');
+})();
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('es-AR');
+
+document.querySelectorAll('.chips[data-k]').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  g.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  sel[g.dataset.k] = b.dataset.v;
+  if (g.dataset.k === 'hecho') {
+    $('qkm').classList.remove('hide');
+    $('kmt').textContent = b.dataset.v === 'si' ? 'Km desde el último service de caja' : 'Km totales del vehículo';
+  }
+}));
+$('sym').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) b.classList.toggle('on'); });
+
+$('go').addEventListener('click', () => {
+  const km = parseInt($('km').value.replace(/\D/g, ''), 10);
+  const falta = !sel.caja ? 'Elegí el tipo de caja.' : !sel.hecho ? 'Contanos si le hiciste service alguna vez.'
+    : !(km >= 0) ? 'Poné los km.' : !sel.uso ? 'Elegí cómo lo usás.' : '';
+  $('err').textContent = falta; if (falta) return;
+
+  const sint = [...document.querySelectorAll('#sym .chip.on')].map(b => b.textContent);
+  const int = KM[sel.caja][sel.uso === 'pesado' ? 1 : 0];
+  const r = km / int;
+  let n = r < 0.7 ? 0 : r < 1.2 ? 1 : r < 1.6 ? 2 : 3;
+  if (sint.length && n < 2) n = 2;
+  const pos = sint.length ? Math.max(75, Math.min(r / 2, 1) * 100) : Math.min(r / 2, 1) * 100;
+
+  const NIV = ['Riesgo bajo', 'Riesgo medio', 'Riesgo alto', 'Riesgo muy alto'];
+  const COL = ['#3ecf6e', '#f2c230', '#f08a24', '#ef4136'];
+  const quien = sel.hecho === 'si' ? `Tu caja lleva ${fmt(km)} km desde el último service` : `Tu caja tiene ${fmt(km)} km sin service`;
+  let msg, rt, rd;
+  if (sint.length) {
+    msg = `Notás síntomas (${sint.join(', ').toLowerCase()}). Conviene revisarla cuanto antes, para evitar un daño mayor.`;
+    rt = 'Recomendamos: diagnóstico sin cargo';
+    rd = 'Primero vemos qué tiene la caja con scanner y prueba, y después te decimos qué service o reparación necesita.';
+  } else if (n === 0) {
+    msg = `${quien}. Con ese uso, el service le toca cerca de los ${fmt(int)} km: te faltan unos ${fmt(int - km)} km.`;
+    rt = 'Todavía no le toca';
+    rd = `Cuando se acerque a los ${fmt(int)} km, conviene hacerle el service completo. Si notás algo raro antes, consultanos.`;
+  } else if (n === 1) {
+    msg = r < 1 ? `${quien}. Se está acercando a los ${fmt(int)} km recomendados para el service.`
+                : `${quien}. Pasó un poco los ${fmt(int)} km recomendados: es buen momento para hacerlo.`;
+    rt = 'Recomendamos: service completo';
+    rd = '<b class="qs">¿Qué significa?</b> Se cambia todo el aceite de la caja. Es lo ideal cuando la caja está al día o pasada por pocos km. <i>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede).</i>';
+  } else {
+    msg = `${quien}. Ya pasó por bastante los ${fmt(int)} km recomendados. Cuanto más tiempo pasa, más se desgasta la caja.`;
+    rt = 'Recomendamos: service parcial';
+    rd = '<b class="qs">¿Qué significa?</b> Se cambia solo una parte del aceite, de a poco y en más de una visita. Se hace cuando la caja tiene muchos km sin service, porque cambiar todo el aceite de golpe puede hacer que falle. <i>En los dos casos también se cambia el filtro, siempre que la caja permita cambiarlo sin desarmarla (en algunas, como la TF-70, no se puede).</i>';
+  }
+
+  $('lvl').textContent = NIV[n].replace('Riesgo ', '');
+  document.querySelectorAll('#segs path').forEach((p, i) => p.classList.toggle('on', i === n));
+  $('msg').textContent = msg; $('rect').textContent = rt; $('recd').innerHTML = rd;
+  $('res').classList.remove('hide');
+  const nd = $('nd'); nd.style.transform = 'rotate(-90deg)';
+  const deg = -90 + (n * 45 + Math.min(Math.max(pos / 100 * 180 - n * 45, 6), 39));
+  requestAnimationFrame(() => requestAnimationFrame(() => { nd.style.transform = `rotate(${deg}deg)`; }));
+
+  const veh = $('veh').value.trim();
+  const txt = 'Hola, usé la calculadora de service de caja de la web.\n' +
+    (veh ? `Vehículo: ${veh}\n` : '') +
+    `Caja: ${NOMBRE[sel.caja]}\n` +
+    `${sel.hecho === 'si' ? 'Km desde el último service' : 'Km sin service'}: ${fmt(km)}\n` +
+    `Uso: ${sel.uso === 'pesado' ? 'pesado' : 'ciudad y ruta'}\n` +
+    (sint.length ? `Síntomas: ${sint.join(', ')}\n` : '') +
+    `Resultado: ${NIV[n].toLowerCase()} – ${rt.replace('Recomendamos: ', '')}\n` +
+    'Quiero consultar por un turno.';
+  $('wa').href = 'https://wa.me/5492214888214?text=' + encodeURIComponent(txt);
+  $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>
