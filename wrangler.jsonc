@@ -1,0 +1,9 @@
+// Configuración para publicar la web en Cloudflare (sitio estático).
+{
+  "name": "lautaro-mecanica-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "none"
+  }
+}
