@@ -1,0 +1,8 @@
+# La web se mudó a Cloudflare. Netlify solo queda como desvío,
+# para que el QR impreso y los links viejos sigan funcionando.
+# (Los links de _redirects, como /opinion, se resuelven antes que esto.)
+[[redirects]]
+  from = "https://lautaromecanica.netlify.app/*"
+  to = "https://lautaro-mecanica-web.lautarocatriellopez.workers.dev/:splat"
+  status = 301
+  force = true

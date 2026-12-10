@@ -7,3 +7,4 @@ wrangler.jsonc
 .assetsignore
 .gitignore
 node_modules
+netlify.toml
